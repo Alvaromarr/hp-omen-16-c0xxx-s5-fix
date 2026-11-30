@@ -1,0 +1,25 @@
+# Build artifacts
+*.o
+*.ko
+*.ko.xz
+*.ko.zst
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+result
+result-*
+
+# Local measurement output (may contain machine identifiers)
+results/local/
+results/*-before.txt
+results/*-after.txt
+results/*-pstore/
+
+# Editors / OS
+.DS_Store
+*.swp
+*~
