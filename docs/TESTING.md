@@ -1,73 +1,65 @@
-# Pruebas
+# Testing
 
-## Objetivo
+## Goal
 
-Comprobar que la dGPU y su árbol PCIe quedan sin alimentación en S5 y que el
-equipo arranca correctamente después. La medida principal es el cambio de
-energía de la batería durante el tiempo apagado.
+Verify that the dGPU and its PCIe subtree are unpowered in S5 and that the
+laptop boots correctly afterwards. The primary measurement is battery energy
+lost while the system is powered off.
 
-## Preparación
+## Preparation
 
-- Kernel y configuración idénticos entre las pruebas que se comparan.
-- Mismos parámetros de IOMMU.
-- dGPU enlazada a `amdgpu`.
-- WiFi enlazada a `rtw89_8852ae`, si se usa como comprobación adicional.
-- Portátil desenchufado y batería estabilizada.
-- Tiempo de apagado suficientemente largo para superar la resolución del
-  medidor de batería.
+- Use the same kernel and configuration for every comparison.
+- Keep the same IOMMU parameters.
+- Confirm that the dGPU is bound to `amdgpu`.
+- Confirm that Wi-Fi is bound to `rtw89_8852ae` when using it as a check.
+- Unplug the laptop and let the battery settle.
+- Use a long enough shutdown period to exceed the battery meter resolution.
 
-Comprobación inicial:
+Initial check:
 
 ```bash
 ./scripts/s5-check.sh
 cat /sys/class/power_supply/BAT0/energy_now
 ```
 
-## Prueba del módulo out-of-tree
+## Testing the out-of-tree module
 
 ```bash
-./scripts/s5-record.sh before modulo
+./scripts/s5-record.sh before module-test
 sudo poweroff
-# esperar el periodo elegido y volver a encender
-./scripts/s5-record.sh after modulo
+# Wait for the desired period, then boot again.
+./scripts/s5-record.sh after module-test
 ```
 
-Los archivos se guardan en `results/local/`. El script calcula:
+Snapshots are written to `results/local/`. The script reports shutdown
+duration, energy lost, and average power draw.
 
-- duración apagado,
-- energía perdida,
-- consumo medio.
+Do not publish these files without reviewing them: they contain `cmdline`,
+logs, and potentially machine identifiers.
 
-No publiques esos archivos sin revisarlos: incluyen `cmdline`, logs y
-potencialmente identificadores del equipo.
+## Upstream A/B test
 
-## Prueba A/B de la serie upstream
-
-Con un kernel que incluya la serie:
-
-1. Arrancar con el flujo nuevo y medir con etiqueta `pm-aware`.
-2. Arrancar el mismo kernel con `shutdown=legacy` y medir con etiqueta
-   `legacy`.
+With a kernel that includes the series:
 
 ```bash
-# Flujo nuevo
+# New PM-aware path
 ./scripts/s5-record.sh before pm-aware
 sudo poweroff
 ./scripts/s5-record.sh after pm-aware
 
-# Control legacy
+# Legacy control
 ./scripts/s5-record.sh before legacy
 sudo poweroff
 ./scripts/s5-record.sh after legacy
 ```
 
-## Lectura de resultados
+## Interpreting results
 
-Un resultado de `0.000 Wh` solo indica que el cambio está por debajo de la
-resolución del medidor. Para periodos cortos puede ser normal incluso con un
-equipo que drena. Usa apagados largos y compara tasas de consumo.
+`0.000 Wh` only means the change is below the meter resolution. Short tests
+may report zero even on a machine that drains. Use long shutdown periods and
+compare average power draw.
 
-Ejemplo de resultado correcto:
+Example result without measurable drain:
 
 ```text
 off_seconds=97660
@@ -76,7 +68,7 @@ drain_wh=0.000
 average_mw=0.000
 ```
 
-Ejemplo de resultado con drenaje:
+Example result with drain:
 
 ```text
 off_seconds=46364
@@ -85,7 +77,7 @@ drain_wh=5.084
 average_mw=395.026
 ```
 
-## Revisión posterior al arranque
+## After boot
 
 ```bash
 ./scripts/s5-check.sh
@@ -93,14 +85,8 @@ lspci -nnk -s 03:00.0
 sudo dmesg | grep -iE 'omen_boco_s5_quirk|amdgpu|pstore'
 ```
 
-También conviene revisar `/sys/fs/pstore` o `/var/lib/pstore` después de un
-apagado sospechoso.
+Also check `/sys/fs/pstore` or `/var/lib/pstore` after a failed or suspicious
+shutdown.
 
-## Publicación de evidencias
-
-Antes de publicar un log:
-
-- elimina MACs, UUIDs, números de serie y rutas personales,
-- conserva kernel, modelo, BIOS, parámetros relevantes y el resultado,
-- indica si el resultado corresponde al módulo o a la serie upstream,
-- no presentes el módulo como validación de la serie ni viceversa.
+Before sharing logs, remove MAC addresses, UUIDs, serial numbers, and personal
+paths. State whether the result applies to the module or the upstream series.

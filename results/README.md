@@ -1,25 +1,23 @@
-# Resultados publicados
+# Published results
 
-## Evidencia A/B de la serie upstream
+## Upstream A/B evidence
 
-Esta tabla corresponde a la serie **PM: Use hibernation callbacks for system
-power off** probada en el HP OMEN 16-c0xxx (placa `8902`, BIOS F.27), con kernel
-`7.4.0-rc3` y `iommu=pt` en ambos lados.
+This table comes from testing **PM: Use hibernation callbacks for system power
+off** on the HP OMEN 16-c0xxx (board `8902`, BIOS F.27), kernel `7.4.0-rc3`,
+with `iommu=pt` on both sides.
 
-| Modo | Tiempo apagado | Energía inicial | Energía final | Drenaje | Consumo medio |
+| Mode | Shutdown time | Initial energy | Final energy | Drain | Average power |
 |---|---:|---:|---:|---:|---:|
 | `PMSG_POWEROFF` | 27 h 7 min 40 s | 67.766 Wh | 67.766 Wh | 0.000 Wh | 0 mW |
 | `shutdown=legacy` | 12 h 52 min 44 s | 67.766 Wh | 62.682 Wh | 5.084 Wh | ~395 mW |
 
-En ambos casos la dGPU estaba enlazada a `amdgpu` y la WiFi a `rtw89_8852ae`.
-Tras el arranque, la prueba nueva mostró el árbol PCIe en `D3cold` y no se
-encontraron entradas en `pstore`.
+In both runs the dGPU was bound to `amdgpu` and Wi-Fi to `rtw89_8852ae`. After
+the new-path test, the PCIe subtree was in `D3cold` and `pstore` was empty.
 
-## Alcance
+## Scope
 
-Estos datos validan la serie upstream en este hardware. No son una medición
-del módulo out-of-tree `omen_boco_s5_quirk`; para validar el módulo, usa
-`scripts/s5-record.sh` y publica un resumen saneado.
+These results validate the upstream series on this hardware. They are not a
+measurement of the out-of-tree `omen_boco_s5_quirk` module. To validate the
+module, use `scripts/s5-record.sh` and publish a sanitized summary.
 
-Los registros crudos no se incluyen porque contienen información específica
-del equipo (MACs, identificadores y logs completos).
+Raw logs are not included because they contain machine-specific data.

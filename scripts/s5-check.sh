@@ -58,7 +58,7 @@ echo "pstore:"
 if [[ -d /var/lib/pstore ]]; then
   find /var/lib/pstore -maxdepth 1 -type f -printf '  %f %s bytes\n' 2>/dev/null || true
 else
-  echo "  /var/lib/pstore no existe"
+  echo "  /var/lib/pstore does not exist"
 fi
 
 exit "$status"

@@ -8,12 +8,12 @@ if [[ "${EUID}" -ne 0 ]]; then
 fi
 
 if [[ ! -f "$ROOT/dkms.conf" ]]; then
-  echo "ERROR: no se encontró $ROOT/dkms.conf" >&2
+  echo "ERROR: $ROOT/dkms.conf not found" >&2
   exit 1
 fi
 
 if ! command -v dkms >/dev/null 2>&1; then
-  echo "ERROR: DKMS no está instalado." >&2
+  echo "ERROR: DKMS is not installed." >&2
   exit 1
 fi
 
@@ -24,7 +24,7 @@ PKG="$PACKAGE_NAME"
 VER="$PACKAGE_VERSION"
 DEST="/usr/src/$PKG-$VER"
 
-echo "Instalando $PKG $VER desde $ROOT"
+echo "Installing $PKG $VER from $ROOT"
 install -d "$DEST"
 tar \
   --exclude='.git' \
@@ -44,9 +44,9 @@ dkms build -m "$PKG" -v "$VER"
 dkms install -m "$PKG" -v "$VER"
 
 if modprobe omen_boco_s5_quirk; then
-  echo "Módulo cargado. Comprueba el estado con: ./scripts/s5-check.sh"
+  echo "Module loaded. Check status with: ./scripts/s5-check.sh"
 else
-  echo "ADVERTENCIA: el módulo se instaló pero no se pudo cargar." >&2
-  echo "Revisa dmesg y la configuración de Secure Boot/firma." >&2
+  echo "WARNING: the module was installed but could not be loaded." >&2
+  echo "Check dmesg and the Secure Boot/signing configuration." >&2
   exit 1
 fi

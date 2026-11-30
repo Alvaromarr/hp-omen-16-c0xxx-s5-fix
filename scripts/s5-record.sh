@@ -14,7 +14,7 @@ if [[ "$phase" != before && "$phase" != after ]]; then
 fi
 
 if [[ ! "$label" =~ ^[A-Za-z0-9._-]+$ ]]; then
-  echo "ERROR: la etiqueta solo puede contener letras, números, punto, guion y guion bajo." >&2
+  echo "ERROR: the label may only contain letters, numbers, dots, hyphens, and underscores." >&2
   exit 2
 fi
 

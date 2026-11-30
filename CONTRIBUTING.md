@@ -1,16 +1,16 @@
-# Contribuir
+# Contributing
 
-Antes de abrir un issue, incluye:
+Before opening an issue, include:
 
-- modelo y placa (`sudo dmidecode -s baseboard-product-name`),
-- versión de BIOS,
-- kernel (`uname -r`),
-- salida de `lspci -nnk -s 03:00.0`,
-- estado del módulo (`lsmod | grep omen_boco_s5_quirk`),
-- mensajes relevantes de `dmesg`.
+- laptop model and motherboard (`sudo dmidecode -s baseboard-product-name`),
+- BIOS version,
+- kernel version (`uname -r`),
+- output of `lspci -nnk -s 03:00.0`,
+- module state (`lsmod | grep omen_boco_s5_quirk`),
+- relevant `dmesg` messages.
 
-No adjuntes volcados completos de ACPI ni logs crudos sin revisar antes que no
-contengan números de serie, UUIDs, MACs u otros identificadores del equipo.
+Do not attach full ACPI dumps or raw logs without removing serial numbers,
+UUIDs, MAC addresses, and other machine identifiers.
 
-Para cambios en el módulo, mantén la licencia GPL-2.0-only y explica qué
-hardware y kernel se han probado.
+Keep the GPL-2.0-only license for module changes and describe the hardware and
+kernel used for testing.

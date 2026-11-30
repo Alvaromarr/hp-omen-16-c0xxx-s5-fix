@@ -8,7 +8,7 @@ if [[ "${EUID}" -ne 0 ]]; then
 fi
 
 if [[ ! -f "$ROOT/dkms.conf" ]]; then
-  echo "ERROR: no se encontró $ROOT/dkms.conf" >&2
+  echo "ERROR: $ROOT/dkms.conf not found" >&2
   exit 1
 fi
 
@@ -28,4 +28,4 @@ fi
 rm -rf "$DEST"
 depmod -a
 
-echo "Eliminado $PKG $VER."
+echo "Removed $PKG $VER."
